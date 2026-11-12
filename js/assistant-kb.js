@@ -20,7 +20,7 @@ window.ASK_KB = [
     a: ['From his About page: Dominic Park is a junior at the Rhode Island School of Design studying Graphic Design, with a minor in Computation and Psychology.',
         'That combination is how he approaches UX: graphic design gives him form, computation gives him systems, and psychology gives him the reason behind both.',
         'His work moves between interface design, brand systems, and campaigns, and it usually starts in the same place: talking to the people it’s for, then designing the thing that removes what’s in their way.',
-        'Most recently he was a Design Intern at Cheil USA working on Samsung, and he volunteers as a UX designer for Providence Promise and Living Outside. Outside of screens, he draws characters and builds them in 3D.'],
+        'He is currently a Creative Design Intern at NoGood, and this past summer he was a Design Intern at Cheil USA working on Samsung. He also volunteers as a UX designer for Providence Promise and Living Outside. Outside of screens, he draws characters and builds them in 3D.'],
     s: [['About', 'about.html'], ['Resume (PDF)', 'Dominic-Park-Resume.pdf']],
     f: ['What does Dominic do best?', 'What is Dominic’s design process?', 'How do I contact Dominic?'] },
 
@@ -50,6 +50,14 @@ window.ASK_KB = [
     s: [['Email Dominic', 'mailto:dominic.park.j@gmail.com'], ['LinkedIn', 'https://www.linkedin.com/in/dominic-park-b2a814282/']],
     f: ['What experience does Dominic have?', 'Where is Dominic based?'] },
 
+  { id: 'nogood', k: ['nogood', 'no good', 'aws', 'amazon web services', 'social content', 'organic social', 'growth squad', 'skill', 'mcp', 'internship now', 'current job', 'currently working', 'right now'],
+    a: ['From the resume: Dominic is a Creative Design Intern at NoGood (New York, remote), Nov 2026 – present.',
+        '• Designs organic social content for AWS and redesigns sections of NoGood’s website as part of an AI-native growth squad.',
+        '• Trained an AI system to work the way he does on specific projects, building custom skills with MCP.',
+        '• Built an AI skill from his first organic social designs that cut the time per iteration by about 90%, scaling content creation.'],
+    s: [['Resume (PDF)', 'Dominic-Park-Resume.pdf'], ['About', 'about.html']],
+    f: ['What did Dominic do at Cheil USA?', 'What experience does Dominic have?'] },
+
   { id: 'ambassador', k: ['claude campus ambassador', 'campus ambassador', 'ambassador', 'teach', 'teaching', 'workshop', 'workshops', 'hackathon', 'mentor', 'leadership'],
     a: ['From the resume: Dominic is a Claude Campus Ambassador at RISD for Fall 2026 – Spring 2027.',
         '• Teaches RISD students how to do research with AI through monthly meetings and technical workshops.',
@@ -64,12 +72,12 @@ window.ASK_KB = [
 
   { id: 'experience', k: ['experience', 'jobs', 'job', 'work history', 'work experience', '"worked"', 'internship', 'internships', 'roles', 'positions', 'employment'],
     a: ['From the resume:',
+        '• NoGood, Creative Design Intern, Nov 2026 – present, New York (remote)',
         '• Cheil USA (Samsung), Design Intern, Jun – Aug 2026, Dallas',
         '• Design for America (Brown & RISD), Product Design, Sept 2025 – present',
         '• Providence Promise, UX Design Volunteer, Oct 2025 – Apr 2026',
         '• Claude Campus Ambassador Program (RISD), Campus Ambassador, Fall 2026 – Spring 2027',
         '• Living Outside, UX Design Volunteer, Jul 2026 – present',
-        '• The College Hill Independent, Web Design, Sept 2025 – May 2026',
         '• Girl Scouts, Marketing & Communications Intern, Jun – Aug 2023',
         '• AI Philosophy Research Assistant (Dr. Molly Kelly), Jun – Sept 2025'],
     s: [['Resume (PDF)', 'Dominic-Park-Resume.pdf'], ['About', 'about.html']],
@@ -202,7 +210,7 @@ window.ASK_KB = [
     a: ['Web work includes:',
         '• Not Only for Bodega Cats: a live, interactive site (published on GitHub Pages).',
         '• Head in the Clouds: a festival site (Home, Lineup, Passes, Merch, Info) designed for desktop.',
-        '• The College Hill Independent: weekly web layouts and publishing (resume).'],
+        '• NoGood: redesigning sections of the company’s website (resume).'],
     s: [['Bodega Cats', 'work/bodega-cats.html'], ['Head in the Clouds', 'work/head-in-the-clouds.html#site']],
     f: ['Does Dominic design for accessibility?'] },
 
