@@ -92,6 +92,13 @@ window.ASK_KB = [
     s: [['Cheil USA case study', 'work/cheil.html'], ['Resume (PDF)', 'Dominic-Park-Resume.pdf']],
     f: ['What is the Life Unfolded app?', 'Which tools does Dominic use?'] },
 
+  { id: 'sprout', ent: true, proj: 'Sprout Lab', k: ['sprout lab', 'sprout', 'edtech', 'ed tech', 'kids', 'children', 'child', 'play', 'toys', 'toy', 'pop-up', 'pop up', 'storytime', 'nyc public schools', 'founders', 'b2b', 'picture book', 'prototype', 'blender film', 'billboard', 'billboards'],
+    a: ['Sprout Lab is a class project Dominic designed solo over about 4 weeks for RISD Digital + Media Studio 3, working with NYC Public Schools as his client. It is a concept for a B2B tool, not a real product. It checks a children’s app against research on how kids learn through play, then suggests play tactics taken from real toys and pop-up books: a flap to lift, a tab to pull, a wheel to turn.',
+        'He studied 28 real toys and pop-up books, sorted them into 10 mechanisms, and tied each to a study, so the AI can only suggest what a real toy already does and must cite its study. The founder keeps the tactics they want, ignores the rest, and tests the result the way a child would.',
+        'It went through nine versions, from a dark AI dashboard his professor called “the ideal AI app” to the final Storytime picture-book demo. He also built the identity from the NYC Public Schools logo, a Blender toy-room film, a LinkedIn launch post and billboards. It has not been launched or tested with founders or children.'],
+    s: [['Sprout Lab case study', 'work/sprout-lab.html'], ['Sprout Lab campaign', 'work/sprout-lab.html#campaign']],
+    f: ['What was the biggest challenge in Sprout Lab?', 'Which projects use 3D?', 'Summarize Cheil Delta'] },
+
   { id: 'delta', ent: true, proj: 'Cheil Delta', k: ['cheil delta', 'delta', 'agent', 'ai agent', 'ai tool', 'comparison deck', 'review deck', 'deck', 'decks', 'powerpoint', 'ollama', 'next.js', 'nextjs', 'typescript', 'postgresql', 'claude code', 'pipeline', 'built an app', 'coded'],
     a: ['Cheil Delta is an internal AI tool Dominic built at Cheil USA. It compares two versions of a creative file (PDF, PNG, or JPEG), detects every change with a deterministic diff engine, has AI explain each change in plain language, and builds a branded PowerPoint review deck only after a person confirms or corrects every finding.',
         'It took about 3 days to build and turned a roughly 45-minute deck-building task into 10 minutes. The AI runs as four bounded stages (classifier, explainer, relationship mapper, deck planner), works with Claude, OpenAI, or a free local model through Ollama, and never writes the file itself.',
@@ -150,14 +157,15 @@ window.ASK_KB = [
     a: ['3D appears in several projects:',
         '• Mr. Zeno: a 3D character built in Cinema 4D and Spline, printed and packaged as a toy (the case study has a model you can spin).',
         '• Not Only for Bodega Cats: cat food cans modeled in Blender, down to the pull tab.',
-        '• Head in the Clouds: Cinema 4D visuals for the festival identity.'],
-    s: [['Mr. Zeno', 'work/mr-zeno.html#results'], ['Bodega Cats', 'work/bodega-cats.html'], ['Head in the Clouds', 'work/head-in-the-clouds.html']],
+        '• Head in the Clouds: Cinema 4D visuals for the festival identity.',
+        '• Sprout Lab: a Blender film of a toy room where the toys play on their own.'],
+    s: [['Mr. Zeno', 'work/mr-zeno.html#results'], ['Bodega Cats', 'work/bodega-cats.html'], ['Head in the Clouds', 'work/head-in-the-clouds.html'], ['Sprout Lab film', 'work/sprout-lab.html#campaign']],
     f: ['Summarize Mr. Zeno', 'Which tools does Dominic use?'] },
 
   { id: 'projects', k: ['projects', 'project', 'portfolio', 'case studies', 'case study', 'show me', 'your work', 'his work', 'best work', 'favorite project', 'collection', 'collections', 'switch', 'dark mode', 'light mode', 'ux vs branding', 'ux or branding', 'ux and branding', 'branding and ux', 'difference between', '"two collections"'],
     a: ['The work is split into two collections; the switch on the home page flips between them (UX Design shows in dark, Branding in light).',
-        '• UX Design: Providence Promise, Cheil Delta (an AI tool built at Cheil USA), Mr. Zeno, Head in the Clouds, Not Only for Bodega Cats',
-        '• Branding: Cheil USA (Samsung), What Design Can’t Do (book design), Pocket Sauce, Moving [Type] Face, plus the identity side of Head in the Clouds and the posters and packaging from Bodega Cats'],
+        '• UX Design: Cheil Delta (an AI tool built at Cheil USA), Sprout Lab (play research for kids’ apps), Providence Promise, Mr. Zeno',
+        '• Branding: Cheil USA (Samsung), Sprout Lab (identity and campaign), Not Only for Bodega Cats, Head in the Clouds, Pocket Sauce, What Design Can’t Do (book design), Moving [Type] Face'],
     s: [['UX Design work', 'index.html?view=ux'], ['Branding work', 'index.html?view=branding']],
     f: ['Summarize Providence Promise', 'Summarize What Design Can’t Do', 'Which projects use 3D?'] },
 
