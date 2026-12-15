@@ -214,3 +214,28 @@
   apply();
   if (mq.addEventListener) mq.addEventListener('change', apply);
 })();
+
+/* Arrow keys move between projects: ← previous, → next (follows the visible pager) */
+(function () {
+  var pager = Array.prototype.filter.call(document.querySelectorAll('.pager'), function (n) { return getComputedStyle(n).display !== 'none'; })[0];
+  if (!pager) return;
+  var links = pager.querySelectorAll('a[href]');
+  var prev = links[0], next = pager.querySelector('.pager__next');
+  if (prev === next) prev = null;
+  if (prev) prev.setAttribute('aria-keyshortcuts', 'ArrowLeft');
+  if (next) next.setAttribute('aria-keyshortcuts', 'ArrowRight');
+  var skip = 'input, textarea, select, video, audio, iframe, [contenteditable], [role="tab"], [role="radio"], [role="radiogroup"], [role="slider"], [role="listbox"], [role="menu"], [role="grid"]';
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var t = e.target;
+    if (t && t.closest && t.closest(skip)) return;
+    if (document.querySelector('.lightbox.is-open')) return;
+    var dlg = Array.prototype.some.call(document.querySelectorAll('[aria-modal="true"]:not(.lightbox)'), function (d) { return !d.hidden && d.offsetParent !== null; });
+    if (dlg) return;
+    var a = e.key === 'ArrowLeft' ? prev : next;
+    if (!a) return;
+    e.preventDefault();
+    location.href = a.href;
+  });
+})();
