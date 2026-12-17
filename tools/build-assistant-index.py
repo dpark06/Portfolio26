@@ -13,7 +13,7 @@ def clean(s):
 
 # Known pages keep their display names and order; new work/*.html pages are appended, named from <title>.
 pages = {'work/providence-promise.html': 'Providence Promise', 'work/bodega-cats.html': 'Not Only for Bodega Cats',
-         'work/mr-zeno.html': 'Mr. Zeno', 'work/head-in-the-clouds.html': 'Head in the Clouds',
+         'work/mr-zeno.html': 'Mr. Zeno',
          'work/cheil.html': 'Cheil USA (Samsung)', 'work/moving-type-face.html': 'Moving [Type] Face',
          'work/pocket-sauce.html': 'Pocket Sauce'}
 for f in sorted(glob.glob('work/*.html')):
