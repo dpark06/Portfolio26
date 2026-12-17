@@ -234,8 +234,6 @@ a:focus-visible .arrow--ne { transform: translate(3px, -3px); }
   border-bottom: 1px solid var(--rule);
 }
 .chapter__text { align-self: start; position: sticky; top: calc(var(--header-h) + var(--toc-h) + 28px); }
-.chapter__label { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 14px; display: flex; gap: 10px; align-items: baseline; }
-.chapter__label span { font-variant-numeric: tabular-nums; }
 .chapter h2 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; margin-bottom: 16px; max-width: 22ch; }
 .chapter__text p { color: var(--ink-2); max-width: 46ch; }
 .chapter__text p strong { color: var(--ink); font-weight: 500; }
@@ -852,7 +850,7 @@ html[data-theme="dark"] .ask-fab__label { color: var(--paper); }
 .challenge { display: grid; gap: 0; border: 1px solid var(--rule); border-radius: var(--radius-lg); overflow: hidden; background: var(--wash); }
 .challenge > div { padding: clamp(18px, 2.4vw, 28px); border-top: 1px solid var(--rule); }
 .challenge > div:first-child { border-top: 0; }
-.challenge h3 { font-size: 12.5px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 8px; }
+.challenge h3 { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 6px; }
 .challenge p { color: var(--ink-2); max-width: 62ch; }
 .challenge > div:last-child p { color: var(--ink); font-weight: 500; }
 
@@ -958,3 +956,13 @@ html[data-theme="light"] .sl-rainbow, html[data-theme="light"] .chapter__text p 
   .sl-type { grid-template-columns: 1fr; text-align: center; justify-items: center; }
 }
 html[data-view="branding"] .pager[data-pager="ux"], html[data-view="ux"] .pager[data-pager="branding"] { display: none; }
+
+/* ---------- Quavi: wide screen strips scroll sideways on phones so screens stay legible ---------- */
+.chapter__media:has(.strip) { grid-template-columns: minmax(0, 1fr); }
+.small-note { color: var(--ink-2); font-size: 14px; }
+.grid-2--taps { grid-template-columns: 2114fr 1286fr; align-items: start; }
+@media (max-width: 699px) {
+  .strip { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: var(--radius); }
+  .strip > img { width: 760px; max-width: none; height: auto; }
+  .grid-2--taps { grid-template-columns: 1fr; }
+}

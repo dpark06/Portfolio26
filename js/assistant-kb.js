@@ -99,6 +99,13 @@ window.ASK_KB = [
     s: [['Sprout Lab case study', 'work/sprout-lab.html'], ['Sprout Lab campaign', 'work/sprout-lab.html#campaign']],
     f: ['What was the biggest challenge in Sprout Lab?', 'Which projects use 3D?', 'Summarize Cheil Delta'] },
 
+  { id: 'quavi', ent: true, proj: 'Quavi', k: ['quavi', 'detour', 'duck', 'ducks', 'plans fall through', 'plans fell through', 'competition', 'svsd', 'testflight', 'surprise me', 'walk', 'mascot'],
+    a: ['Quavi is an app for the night your plans fall through. One tap plans a short walk of about three nearby stops, guides you there, and turns the night into a story. Dominic was the Product Designer, David Cui was the Developer, and Brian Yoo was the Video Editor.',
+        'The team built a working app in four days for the SVSD design and prototyping competition. It didn’t make the finals. A conversation with the person who led the competition then pushed Dominic to let one action own the Home screen, which cut the path to a plan from five steps to three.',
+        'It shipped as a working prototype, internal TestFlight builds, and a 5-minute video. It hasn’t launched publicly, and the revised version still needs testing with new people.'],
+    s: [['Quavi case study', 'work/quavi.html']],
+    f: ['What was the biggest challenge in Quavi?', 'What UX research has Dominic done?', 'Summarize Sprout Lab'] },
+
   { id: 'delta', ent: true, proj: 'Cheil Delta', k: ['cheil delta', 'delta', 'agent', 'ai agent', 'ai tool', 'comparison deck', 'review deck', 'deck', 'decks', 'powerpoint', 'ollama', 'next.js', 'nextjs', 'typescript', 'postgresql', 'claude code', 'pipeline', 'built an app', 'coded'],
     a: ['Cheil Delta is an internal AI tool Dominic built at Cheil USA. It compares two versions of a creative file (PDF, PNG, or JPEG), detects every change with a deterministic diff engine, has AI explain each change in plain language, and builds a branded PowerPoint review deck only after a person confirms or corrects every finding.',
         'It took about 3 days to build and turned a roughly 45-minute deck-building task into 10 minutes. The AI runs as four bounded stages (classifier, explainer, relationship mapper, deck planner), works with Claude, OpenAI, or a free local model through Ollama, and never writes the file itself.',
@@ -164,7 +171,7 @@ window.ASK_KB = [
 
   { id: 'projects', k: ['projects', 'project', 'portfolio', 'case studies', 'case study', 'show me', 'your work', 'his work', 'best work', 'favorite project', 'collection', 'collections', 'switch', 'dark mode', 'light mode', 'ux vs branding', 'ux or branding', 'ux and branding', 'branding and ux', 'difference between', '"two collections"'],
     a: ['The work is split into two collections; the switch on the home page flips between them (UX Design shows in dark, Branding in light).',
-        '• UX Design: Cheil Delta (an AI tool built at Cheil USA), Sprout Lab (play research for kids’ apps), Providence Promise, Mr. Zeno',
+        '• UX Design: Cheil Delta (an AI tool built at Cheil USA), Sprout Lab (play research for kids’ apps), Providence Promise, Mr. Zeno, Quavi (an app for when plans fall through)',
         '• Branding: Cheil USA (Samsung), Sprout Lab (identity and campaign), Not Only for Bodega Cats, Head in the Clouds, Pocket Sauce, What Design Can’t Do (book design), Moving [Type] Face'],
     s: [['UX Design work', 'index.html?view=ux'], ['Branding work', 'index.html?view=branding']],
     f: ['Summarize Providence Promise', 'Summarize What Design Can’t Do', 'Which projects use 3D?'] },

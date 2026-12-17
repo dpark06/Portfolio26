@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=35">
+  <link rel="stylesheet" href="../css/style.css?v=37">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,7 +58,6 @@
 
     <section class="chapter" id="problem" aria-labelledby="h-problem">
       <div class="chapter__text reveal">
-        <p class="chapter__label"><span>01</span> The problem</p>
         <h2 id="h-problem">The deck was necessary. It was never the valuable part.</h2>
         <p>On fast-turnaround creative projects, every version change, even a small one, had to be explained to leadership or another department before it could move forward. Building that explanation into a presentable deck took about <strong>45 minutes every time</strong>: screenshotting both versions, spotting every difference by hand, writing it up, formatting slides.</p>
         <p>Those 45 minutes came straight out of design time, on projects that were already tight on schedule.</p>
@@ -73,7 +72,6 @@
 
     <section class="chapter" id="what" aria-labelledby="h-what">
       <div class="chapter__text reveal">
-        <p class="chapter__label"><span>02</span> What it does</p>
         <h2 id="h-what">Two files in, a reviewed deck out.</h2>
         <p>Cheil Delta compares two versions of a creative or marketing file (PDF, PNG, or JPEG), detects what changed with a deterministic diff engine, and uses an AI model to explain each change in plain language.</p>
         <p>Then a person reviews every finding, confirming or correcting it, and only after that does the tool build a branded PowerPoint review deck. <strong>Nothing counts as approved until a human confirms it</strong>, and the AI never touches file generation; the deck is built by ordinary app code from the approved plan.</p>
@@ -91,8 +89,7 @@
 
     <section class="chapter" id="demo" aria-labelledby="h-demo">
       <div class="chapter__text reveal">
-        <p class="chapter__label"><span>03</span> See it in use</p>
-        <h2 id="h-demo">The whole flow, start to finish.</h2>
+        <h2 id="h-demo">From two files to a finished deck, with a person checking every change.</h2>
         <p>A recording of Cheil Delta comparing two versions of a file, walking through review, and generating the deck.</p>
         <p><a class="link" href="https://www.youtube.com/watch?v=36q8zA4btEg" target="_blank" rel="noopener">Watch on YouTube <span class="arrow arrow--ne" aria-hidden="true">↗</span><span class="sr-only"> (opens in a new tab)</span></a></p>
       </div>
@@ -105,7 +102,6 @@
 
     <section class="chapter" id="built" aria-labelledby="h-built">
       <div class="chapter__text reveal">
-        <p class="chapter__label"><span>04</span> How it’s built</p>
         <h2 id="h-built">Four small AI jobs, not one freeform agent.</h2>
         <p>The pipeline runs in four bounded AI stages. Each one is called directly with pre-built, scoped context; the AI is never allowed to call arbitrary tools or take open-ended actions. Every stage’s output is checked against a strict schema before it’s trusted, with an automatic retry when it doesn’t fit.</p>
         <p>The AI layer is provider-agnostic: the same interface runs on Claude, OpenAI, or a free local model through Ollama. A fallback mode chains providers and fails over to the next one if a call errors, so one API outage doesn’t stop the pipeline, and cost is capped per session so a runaway loop can’t run up a bill.</p>
@@ -125,7 +121,6 @@
 
     <section class="chapter" id="challenge" aria-labelledby="h-challenge">
       <div class="chapter__text reveal">
-        <p class="chapter__label"><span>05</span> Challenge</p>
         <h2 id="h-challenge">A guarantee, not a hint.</h2>
         <p>The biggest architectural decision in the project came from a bug I caught while using the tool myself.</p>
       </div>
@@ -140,7 +135,6 @@
 
     <section class="chapter" id="usage" aria-labelledby="h-usage">
       <div class="chapter__text reveal">
-        <p class="chapter__label"><span>06</span> Built through real usage</p>
         <h2 id="h-usage">Most of the fixes came from using it, not from a spec sheet.</h2>
         <p>Almost every meaningful improvement started with a real problem I hit while using the tool, traced back to its actual cause instead of papered over.</p>
       </div>
@@ -156,7 +150,6 @@
 
     <section class="chapter" id="results" aria-labelledby="h-results">
       <div class="chapter__text reveal">
-        <p class="chapter__label"><span>07</span> Results</p>
         <h2 id="h-results">From 45 minutes to 10.</h2>
         <p>A leadership-ready comparison deck now takes about 10 minutes instead of 45, and the time goes back into design.</p>
       </div>
@@ -171,7 +164,6 @@
     </section>
 
     <section class="takeaway" id="takeaway" aria-labelledby="h-take"><div class="takeaway__inner">
-      <p class="chapter__label"><span>08</span> Takeaway</p>
       <h2 id="h-take" class="reveal">Where it succeeds: design time goes back to design.</h2>
       <p class="reveal">Cheil Delta is a UX project whose user is the design team itself. The goal was never to automate judgment; it was to remove the busywork around it, while keeping a person in charge of every decision that reaches leadership.</p>
       <div class="impact">
@@ -199,8 +191,8 @@
     </div>
   </footer>
   <script src="../js/main.js?v=33"></script>
-  <script src="../js/assistant-kb.js?v=32"></script>
-  <script src="../js/assistant-index.js?v=32"></script>
+  <script src="../js/assistant-kb.js?v=34"></script>
+  <script src="../js/assistant-index.js?v=34"></script>
   <script src="../js/assistant.js?v=32"></script>
 </body>
 </html>

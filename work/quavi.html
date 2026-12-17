@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en" data-fixed="ux">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Quavi — Dominic Park</title>
+  <meta name="description" content="Quavi: an app for the night your plans fall through. One tap plans a short walk of about three nearby stops and turns the night into a story. A case study about deciding what one screen is for.">
+  <script>/* Collection → theme, set before paint: UX Design = dark, Branding = light. */
+  !function(h){var f=h.getAttribute('data-fixed'),p=null,s=null;try{p=new URLSearchParams(location.search).get('view')}catch(e){}if(p!=='ux'&&p!=='branding')p=null;try{s=localStorage.getItem('dp-view')}catch(e){}var v=f||p||s||'ux';try{localStorage.setItem('dp-view',v)}catch(e){}h.setAttribute('data-view',v);h.setAttribute('data-theme',v==='ux'?'dark':'light');var m=document.querySelector('meta[name=theme-color]')||document.head.appendChild(document.createElement('meta'));m.name='theme-color';m.content=v==='ux'?'#0d0d10':'#ffffff'}(document.documentElement)</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=37">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="link" href="../index.html">Dominic Park</a>
+      <p class="site-header__center">[Product Design, Branding, Prototyping]</p>
+      <nav class="site-header__right" aria-label="Page">
+        <a class="link" href="../index.html"><span class="arrow arrow--l" aria-hidden="true">←</span> Back to Home</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="cs-hero">
+      <h1 class="cs-hero__title reveal">Quavi</h1>
+      <p class="cs-hero__lede reveal">An app for Gen Z, for the night your plans fall through. You tap one button, and Quavi plans a short walk of about three nearby stops, guides you there, and turns the night into a story.</p>
+      <div class="cs-hero__media reveal"><img class="cover" src="../assets/quavi/cover.webp" width="2400" height="1500" alt="Three Quavi screens on yellow: a plan called The little escape with three stops, the Home screen with one large Surprise me with a detour button, and a finished story drafted stop by stop"></div>
+    </section>
+
+    <dl class="facts reveal">
+      <div><dt>Role</dt><dd>Product Designer: concept, flows, UI, brand, characters, prototype, testing, design system</dd></div>
+      <div><dt>Duration</dt><dd>4 days for the SVSD design and prototyping competition, then a revision a month later (Oct – Nov 2026)</dd></div>
+      <div><dt>Team</dt><dd>Dominic Park, Product Designer<br>David Cui, Developer<br>Brian Yoo, Video Editor</dd></div>
+      <div><dt>Tools</dt><dd>Figma, React and TypeScript, Claude, Blender, 3D printing</dd></div>
+    </dl>
+
+    <nav class="toc" aria-label="On this page"><div class="toc__inner">
+      <a class="link" href="#problem">The problem</a>
+      <a class="link" href="#research">Research</a>
+      <a class="link" href="#decisions">Decisions</a>
+      <a class="link" href="#brand">Brand</a>
+      <a class="link" href="#testing">Testing</a>
+      <a class="link" href="#challenge">Challenge</a>
+      <a class="link" href="#tradeoffs">Trade-offs</a>
+      <a class="link" href="#final">Final design</a>
+      <a class="link" href="#video">Video</a>
+      <a class="link" href="#outcome">Where it stands</a>
+      <a class="link" href="#takeaway">Takeaway</a>
+    </div>
+    </nav>
+
+    <section class="chapter" id="problem" aria-labelledby="h-problem">
+      <div class="chapter__text reveal">
+        <h2 id="h-problem">Your friend cancels. You’re already dressed.</h2>
+        <p>It’s Saturday, you’re outside, and the text arrives: can’t make it anymore. Among my friends, this happens often enough to be familiar. You open Google Maps, then Yelp, then TikTok, and fifteen minutes later you settle for something or go home.</p>
+        <p>The easy reading is that people don’t know what’s nearby. That isn’t it. <strong>There are too many options</strong>, and choosing is tiring at exactly the moment you have the least energy for it.</p>
+        <p>The competition brief asked for a product centered on storytelling. Many of the stories people tell are the unplanned ones, so a canceled plan was already a good opening line.</p>
+      </div>
+      <div class="chapter__media">
+        <figure class="reveal"><img class="frame" src="../assets/quavi/not-a-lack.webp" width="1600" height="720" alt="Frame from the submission video with the words lack of things to do crossed out in red" loading="lazy" data-zoom><figcaption>From our submission video: the problem was never a lack of things to do.</figcaption></figure>
+        <ul class="map-list reveal" aria-label="How the problem changes the product">
+          <li><span class="from">If people can’t find places</span><span class="via" aria-hidden="true">→</span><span class="to">Build better search, filters, and reviews</span></li>
+          <li><span class="from">If people are tired of choosing</span><span class="via" aria-hidden="true">→</span><span class="to">Build something that decides for you, and makes it feel good</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="research" aria-labelledby="h-research">
+      <div class="chapter__text reveal">
+        <h2 id="h-research">Planning tools stop when you arrive. Social tools start when you’re home.</h2>
+        <p>Four days meant fast, informal research: our own experience, the tools people already use, and three people testing the coded app. There was no survey and no formal interview study.</p>
+        <p>I looked at each product by the job it does well and what it leaves you with. Nothing covered the middle, the part where you’re actually out.</p>
+      </div>
+      <div class="chapter__media">
+        <ul class="fixes reveal" aria-label="What I took and left from existing products">
+          <li><b>Google Maps</b><span>Took: live location and turn-by-turn, open for the whole walk. Left: lists to compare.</span></li>
+          <li><b>Yelp</b><span>Took: plain facts such as time, cost, and distance. Left: ratings as the way in.</span></li>
+          <li><b>TikTok</b><span>Took: personality and energy. Left: endless scrolling.</span></li>
+          <li><b>Pokémon Go</b><span>Took: a reason to check in at every stop. Left: grinding as the goal.</span></li>
+          <li><b>Beli and Strava</b><span>Took: a log of where you’ve been that friends can see. Left: performance and ranking.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="decisions" aria-labelledby="h-decisions">
+      <div class="chapter__text reveal">
+        <h2 id="h-decisions">Structure first, then style, then start the style over.</h2>
+        <p>We drew styled screens on day one and ended up arguing about looks before agreeing on what the screens did. So I dropped the look and wireframed 24 screens in grayscale. That locked three tabs and one main path, and the skeleton held to the end.</p>
+        <p>Then I painted all 24 in our new brand. They were consistent, correct, and forgettable: I had colored in a wireframe. I kept the structure and redrew 22 screens from nothing.</p>
+        <p>In the redraw, color fills the screen. Orange asks a question, yellow is a moment, and cream is for reading.</p>
+      </div>
+      <div class="chapter__media">
+        <figure class="reveal"><div class="strip"><img class="frame" src="../assets/quavi/lofi-branded.webp" width="2068" height="1140" alt="Lo-fi Home and Openings screens next to the same two screens in brand colors" loading="lazy" data-zoom></div><figcaption>Correct, but safe: the wireframes, then the same layouts in brand color.</figcaption></figure>
+        <figure class="reveal"><div class="strip"><img class="frame" src="../assets/quavi/fun-ui.webp" width="1562" height="1140" alt="Three redrawn screens in yellow, orange, ink and cream with duck characters: welcome, make your Quavi, and pick your opening" loading="lazy" data-zoom></div><figcaption>Redrawn from nothing, on the same structure.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="brand" aria-labelledby="h-brand">
+      <div class="chapter__text reveal">
+        <h2 id="h-brand">A duck and a map pin, so the app is both someone and somewhere.</h2>
+        <p>The app was first called Detour, which described it but had no character. A duck is friendly, a little silly, and good company on a walk you didn’t plan to take alone. The logo joins the duck and a map pin, so one shape says both someone and somewhere.</p>
+        <p>Every character is that same duck wearing different parts. One drawing gave us a whole cast, and it lets people build their own.</p>
+        <p>I built the button kit twice. The 3D version fought the flat duck and looked like it came from a different app, so flat won.</p>
+      </div>
+      <div class="chapter__media">
+        <div class="grid-2"><figure class="reveal"><img class="frame" src="../assets/quavi/logo.webp" width="1600" height="1195" alt="Quavi logo sheet: the duck map pin on paper, ink and yellow, the app icon, and the horizontal wordmark" loading="lazy" data-zoom></figure><figure class="reveal"><img class="frame" src="../assets/quavi/personas.webp" width="1600" height="1369" alt="Twenty duck characters built from the same parts, with different hats, glasses, hair and scarves" loading="lazy" data-zoom></figure></div>
+        <div class="grid-2"><figure class="reveal"><img class="frame" src="../assets/quavi/buttons-3d.webp" width="1400" height="498" alt="Glossy 3D button kit with shadows" loading="lazy" data-zoom><figcaption>Rejected: 3D.</figcaption></figure><figure class="reveal"><img class="frame" src="../assets/quavi/buttons-flat.webp" width="1400" height="498" alt="Flat button kit in solid brand colors" loading="lazy" data-zoom><figcaption>Chosen: flat.</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="testing" aria-labelledby="h-testing">
+      <div class="chapter__text reveal">
+        <h2 id="h-testing">Gen Z isn’t one kind of user.</h2>
+        <p>Our target audience was Gen Z, so three of them used the coded app: two design students and one pre-med student. They were the same generation, and they thought in two different ways. The design students scanned for hierarchy. The pre-med student pressed every small toggle. I had been designing for people who look the way I look.</p>
+        <p>I fixed more than a dozen things they ran into. One finding was bigger than the rest: people weren’t sure what to press first, because Home offered several things at once. I treated it as one more small problem, and it wasn’t.</p>
+      </div>
+      <div class="chapter__media">
+        <ul class="fixes reveal" aria-label="What testers ran into and what changed">
+          <li><b>“What about people who can’t drink?”</b><span>Ask about 21+ once, and leave bars out everywhere.</span></li>
+          <li><b>Text ran over the characters</b><span>A hard rule: text never overlaps a duck.</span></li>
+          <li><b>A new user’s friend feed was already full</b><span>Start empty, with a clear way to add friends.</span></li>
+          <li><b>“What if I want to share it later?”</b><span>Stories save themselves the moment you finish.</span></li>
+          <li><b>Dead ends with no back button</b><span>Every screen has a way out.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter chapter--solo" id="challenge" aria-labelledby="h-challenge">
+      <div class="chapter__text reveal">
+        <h2 id="h-challenge">I had designed good features and let them all compete.</h2>
+        <p>We submitted a working app and didn’t make the finals. Afterward I talked with the person who led the competition, and one idea changed how I saw the product.</p>
+      </div>
+      <div class="chapter__media">
+        <div class="challenge reveal">
+          <div><h3>The hurdle</h3><p>The advice, in my own words: the function you want people to use should take up about 80% of the page. I counted what was asking for attention on Home: a greeting, a headline, a tagline, the button, a friends feed, “See all”, and “Add friends”. Our message was “we’ll decide for you”, and the app kept asking people to decide.</p></div>
+          <div><h3>How I got past it</h3><p>I sorted every feature into primary, secondary, and everything else. “Surprise me with a detour” owns the screen. “Choose my own” sits quietly below it. Friends’ stories moved to the You tab, because they have nothing to do with the moment your plans fall through.</p></div>
+          <div><h3>What it taught me</h3><p>Testing gave me the symptom, and this conversation gave me the cause. I used to ask whether a feature was good. Now I ask whether this is its place.</p></div>
+        </div>
+        <figure class="reveal"><div class="strip"><img class="frame" src="../assets/quavi/home-evolution.webp" width="2800" height="1019" alt="The Home screen in six rounds, from a generic green feed to a single large yellow Surprise me with a detour button" loading="lazy" data-zoom></div><figcaption>The same screen, six times. Almost every round took something away.</figcaption></figure>
+        <div class="grid-2 grid-2--taps"><figure class="reveal"><img class="frame" src="../assets/quavi/taps-before.webp" width="2114" height="940" alt="Submission flow in five steps: take a detour, say what happened, pick an opening, wait, plan" loading="lazy" data-zoom><figcaption>Submission: five steps to a plan.</figcaption></figure><figure class="reveal"><img class="frame" src="../assets/quavi/taps-after.webp" width="1286" height="940" alt="Current flow in three steps: surprise me, wait about 3 seconds, plan" loading="lazy" data-zoom><figcaption>Now: three.</figcaption></figure></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="tradeoffs" aria-labelledby="h-tradeoffs">
+      <div class="chapter__text reveal">
+        <h2 id="h-tradeoffs">The clever version got in the way.</h2>
+        <p>The things I most enjoyed making were often the ones slowing people down. Each of these was a choice between charm and clarity, for someone standing on a sidewalk who has already been let down once tonight.</p>
+      </div>
+      <div class="chapter__media">
+        <figure class="reveal"><div class="strip"><img class="frame" src="../assets/quavi/what-happened.webp" width="1562" height="1140" alt="The What happened screen in three rounds: chips, ducks dragged around an arc, then a simple list" loading="lazy" data-zoom></div><figcaption>An arc of ducks you could drag became a list. Less fun to look at, and much faster to use.</figcaption></figure>
+        <figure class="reveal"><div class="strip"><img class="frame" src="../assets/quavi/loading.webp" width="1562" height="1140" alt="The loading screen in three rounds: two with ducks orbiting the logo, then a progress bar with time left and Cancel" loading="lazy" data-zoom></div><figcaption>The ducks orbiting the logo gave no sense of time. A bar, a countdown, and Cancel do.</figcaption></figure>
+        <ul class="fixes reveal">
+          <li><b>Store names</b><span>Off the plan. “Corner Coffee” means nothing to you yet; “A coffee worth the walk, 15–20 min” does.</span></li>
+          <li><b>Control</b><span>Optional, not gone. Two decision screens left the main path and stayed behind “Choose my own”.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="final" aria-labelledby="h-final">
+      <div class="chapter__text reveal">
+        <h2 id="h-final">The walk and the story get made at the same time.</h2>
+        <p>The plan answers what’s in your head, in order: how long, how much, how far, then what you’ll do. Any stop can be swapped, so being surprised never means being trapped.</p>
+        <p>On the walk you get turn-by-turn directions, and a small task at each stop gives you a reason to be there. Nothing expires and nothing can be failed.</p>
+        <p>At the end, Quavi drafts the story for you in a tone you pick. Anything you wrote yourself replaces our line, because your words are better than ours.</p>
+      </div>
+      <div class="chapter__media">
+        <figure class="reveal"><div class="strip"><img class="frame" src="../assets/quavi/arrive.webp" width="1562" height="1140" alt="Three screens: you’ve arrived, a finished task with a note, and adding a moment" loading="lazy" data-zoom></div><figcaption>Arriving, with something small to do.</figcaption></figure>
+        <figure class="reveal"><div class="strip"><img class="frame" src="../assets/quavi/finish.webp" width="1562" height="1140" alt="Three screens: rating with five ducks, a drafted story, and the story sent to friends" loading="lazy" data-zoom></div><figcaption>One tap to rate, then a story you can edit.</figcaption></figure>
+        <p class="reveal small-note">These screens are from the October build. Home, loading, and the plan were revised in November.</p>
+      </div>
+    </section>
+
+    <section class="chapter" id="video" aria-labelledby="h-video">
+      <div class="chapter__text reveal">
+        <h2 id="h-video">We told it as a story, and the duck showed up in person.</h2>
+        <p>The brief said how you communicate the work is part of the work. So a friend cancels, you get stuck in Maps, and then Quavi arrives and takes you out. Brian edited the video, and we filmed it on Thayer Street in Providence, with real places loaded into the app.</p>
+        <p>Quavi’s beak is real. I modeled it in Blender and 3D printed it, hollow inside, with holes for a string.</p>
+      </div>
+      <div class="chapter__media">
+        <figure class="reveal"><div class="video-embed" style="aspect-ratio:40/27">
+          <video src="../assets/quavi/film.mp4" poster="../assets/quavi/poster-film.webp" controls playsinline preload="none" style="position:absolute;inset:0;width:100%;height:100%" aria-label="Quavi submission video, 5 minutes 26 seconds: the team introduces themselves, a friend cancels, and Quavi takes the night somewhere else"></video>
+        </div><figcaption>The submission video, 5:26, with captions.</figcaption></figure>
+        <figure class="reveal"><img class="frame" src="../assets/quavi/beak.webp" width="2000" height="574" alt="The duck beak as a Blender model, a white 3D print, and an orange 3D print" loading="lazy" data-zoom><figcaption>The beak, from Blender to print.</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="chapter" id="outcome" aria-labelledby="h-outcome">
+      <div class="chapter__text reveal">
+        <h2 id="h-outcome">Clearer, but not successful yet.</h2>
+        <p>Quavi shipped as a working prototype, internal TestFlight builds, and a 5-minute video. It hasn’t launched publicly, so there are no usage numbers.</p>
+        <p>The revision came from three testers and one conversation. I believe it’s clearer, but I haven’t watched a new person use it, and there is more I would fix.</p>
+      </div>
+      <div class="chapter__media">
+        <ul class="fixes reveal">
+          <li><b>Too many hierarchies</b><span>I counted nine type styles on the plan screen. Home now has one clear action; the plan and the walk don’t yet.</span></li>
+          <li><b>Interests don’t shape the plan yet</b><span>You pick them in onboarding and the planner doesn’t use them. It’s the most important gap.</span></li>
+          <li><b>What I’d do next</b><span>Watch five new people use it outside, with nowhere to be. The moment is the context, so a room isn’t enough.</span></li>
+          <li><b>How I’d know it works</b><span>Time to the first tap, plans that become walks, and people who come back the next time a plan falls through.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="takeaway" id="takeaway" aria-labelledby="h-take"><div class="takeaway__inner">
+      <h2 id="h-take" class="reveal">Decide what the screen is for before deciding what’s on it.</h2>
+      <p class="reveal">In the video we said the problem was too many choices. In the app we offered too many choices. I had written the right strategy and hadn’t held my own interface to it. Cutting used to feel like losing work; now I think of it as the work.</p>
+      <p class="reveal">Testing taught me the other half. Our audience was Gen Z, and I saw two ways of thinking inside it. Testing with your own audience lets you see that variation. An audience isn’t a constant, so you have to find out what the constant is before a design can succeed. For Quavi, the constant was that people weren’t sure what to press first.</p>
+      <div class="impact">
+        <div class="reveal"><h3>With the team</h3><p>I defined the design rules, and Claude helped me organize them into a file David could build from. Nobody had to guess or wait for me.</p></div>
+        <div class="reveal"><h3>Design principle</h3><p>If it looks tappable, it works. If it doesn’t work, it can’t look tappable.</p></div>
+        <div class="reveal"><h3>What I’d test next</h3><p>The new Home with more of Gen Z, beyond design students, to check that the constant holds.</p></div>
+      </div>
+    </div>
+    </section>
+
+    <nav class="pager" aria-label="Project navigation">
+      <a href="sprout-lab.html"><small>Previous</small><span class="arrow arrow--l" aria-hidden="true">←</span> Sprout Lab</a>
+      <a class="pager__next" href="providence-promise.html"><small>Next</small>Providence Promise <span class="arrow arrow--r" aria-hidden="true">→</span></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+    <span>© <span data-year>2026</span> Dominic Park</span>
+    <nav aria-label="Contact">
+      <a class="link" href="mailto:dominic.park.j@gmail.com">Gmail</a>
+      <a class="link" href="https://www.linkedin.com/in/dominic-park-b2a814282/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+      <a class="link" href="../Dominic-Park-Resume.pdf?v=3" target="_blank" rel="noopener">Resume<span class="sr-only"> (PDF, opens in a new tab)</span></a>
+    </nav>
+    </div>
+  </footer>
+  <script src="../js/main.js?v=33"></script>
+  <script src="../js/assistant-kb.js?v=34"></script>
+  <script src="../js/assistant-index.js?v=34"></script>
+  <script src="../js/assistant.js?v=32"></script>
+</body>
+</html>
